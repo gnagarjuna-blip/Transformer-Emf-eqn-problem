@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEE/IEE Interactive Study Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            width: 95%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #007bff;
+            margin-bottom: 20px;
+        }
+        header h1 { color: #007bff; }
+
+        .qa-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+
+        /* Button Styles */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .step-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+            min-width: 120px;
+            transition: 0.3s;
+        }
+        .step-btn:hover { background-color: #0056b3; }
+        
+        /* Hidden content sections */
+        .step-content {
+            display: none;
+            padding: 15px;
+            margin-top: 5px;
+            background-color: #fff;
+            border-left: 4px solid #28a745;
+            border-bottom: 1px solid #eee;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BEE/IEE Interactive Q&A</h1>
+        <p>Transformer Numerical Problems</p>
+    </header>
+
+    <div class="qa-section">
+        <h2>Transformer Problem</h2>
+        <p><strong>Question:</strong> The maximum flux density in the core of 250/3000 Volts 50 Hz single phase transformer is 1.2 webers per square meter. If the emf per turn is 8V, determine primary and secondary turns?</p>
+
+        <div class="btn-group">
+            <button class="step-btn" onclick="toggleStep('given2')">Given Data</button>
+            <button class="step-btn" onclick="toggleStep('required2')">Required Data</button>
+            <button class="step-btn" onclick="toggleStep('formula2')">Formulas</button>
+            <button class="step-btn" onclick="toggleStep('solution2')">Solution</button>
+        </div>
+
+        <div id="given2" class="step-content">
+            <strong>Given Data:</strong><br>
+            Primary Voltage (V<sub>1</sub>) = 250 V<br>
+            Secondary Voltage (V<sub>2</sub>) = 3000 V<br>
+            Frequency (f) = 50 Hz<br>
+            Maximum Flux Density (B<sub>m</sub>) = 1.2 Wb/m<sup>2</sup><br>
+            EMF per turn (E<sub>t</sub>) = 8 V
+        </div>
+
+        <div id="required2" class="step-content">
+            <strong>Required Data:</strong><br>
+            1. Number of Primary Turns (N<sub>1</sub>) = ?<br>
+            2. Number of Secondary Turns (N<sub>2</sub>) = ?
+        </div>
+
+        <div id="formula2" class="step-content">
+            <strong>Formulas:</strong><br>
+            The EMF per turn is the same for both primary and secondary windings:<br>
+            EMF per turn = V<sub>1</sub> / N<sub>1</sub> = V<sub>2</sub> / N<sub>2</sub><br><br>
+            Therefore:<br>
+            N<sub>1</sub> = V<sub>1</sub> / (EMF per turn)<br>
+            N<sub>2</sub> = V<sub>2</sub> / (EMF per turn)
+        </div>
+
+        <div id="solution2" class="step-content">
+            <strong>Solution:</strong><br>
+            <strong>Step 1: Calculate Primary Turns (N<sub>1</sub>)</strong><br>
+            N<sub>1</sub> = V<sub>1</sub> / EMF per turn<br>
+            N<sub>1</sub> = 250 / 8<br>
+            <strong>N<sub>1</sub> = 31.25 turns</strong> (Ideally 31 or 32 turns)<br><br>
+            
+            <strong>Step 2: Calculate Secondary Turns (N<sub>2</sub>)</strong><br>
+            N<sub>2</sub> = V<sub>2</sub> / EMF per turn<br>
+            N<sub>2</sub> = 3000 / 8<br>
+            <strong>N<sub>2</sub> = 375 turns</strong><br><br>
+            
+            <em>Note: The maximum flux density (B<sub>m</sub>) was provided as additional information and is not required to find the number of turns when the EMF per turn is already given.</em>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleStep(id) {
+        const element = document.getElementById(id);
+        if (element.style.display === "block") {
+            element.style.display = "none";
+        } else {
+            element.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
